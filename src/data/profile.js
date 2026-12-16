@@ -16,8 +16,9 @@ export const profile = {
    linkedin: 'https://www.linkedin.com/in/sachin-yadav-b57426141/',
    github: 'https://github.com/sachinyadav2704',
    site: 'https://sachin-yadav-portfolio-mern.netlify.app',
-   // Replace this file in /public with your latest résumé (keep the same name or update the path here).
-   resume: '/Sachin_Yadav_MERN.pdf',
+   // Drop a new PDF into /public and update these two lines; every download button uses them.
+   resume: '/Sachin-Yadav-Full-Stack-Engineer-Resume.pdf',
+   resumeFileName: 'Sachin-Yadav-Full-Stack-Engineer-Resume.pdf',
    // Set to a string like '30 days' to show notice period on the recruiter card; null hides it.
    noticePeriod: null,
    education: { school: 'SRM Institute of Science and Technology, Delhi NCR', degree: 'B.Tech, Computer Science and Engineering', period: '2016 – 2020', score: '78%' },

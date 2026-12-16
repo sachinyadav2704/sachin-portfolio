@@ -47,7 +47,7 @@ export default function Resume() {
             <button type="button" onClick={print} className="btn btn-primary">
                <FiPrinter /> {t('resume.print')}
             </button>
-            <a href={profile.resume} download="Sachin_Yadav_Resume.pdf" onClick={() => track('resume_download', { source: 'resume_page' })} className="btn btn-ghost">
+            <a href={profile.resume} download={profile.resumeFileName} onClick={() => track('resume_download', { source: 'resume_page' })} className="btn btn-ghost">
                <FiDownload /> {t('resume.pdf')}
             </a>
          </div>

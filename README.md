@@ -27,7 +27,7 @@ All résumé content lives in [`src/data/profile.js`](src/data/profile.js):
 
 UI labels live in `src/locales/{en,hi}/common.json`.
 
-To update the downloadable résumé, replace `public/Sachin_Yadav_MERN.pdf` (or change `profile.resume`). The web résumé at `/resume` is generated from `profile.js` automatically.
+To update the downloadable résumé, drop the new PDF into `public/` and update `profile.resume` and `profile.resumeFileName`. The web résumé at `/resume` is generated from `profile.js` automatically.
 
 To add recommendations, paste them into `testimonials` in `profile.js`. The section stays hidden while the list is empty.
 

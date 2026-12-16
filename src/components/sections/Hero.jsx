@@ -100,7 +100,7 @@ export default function Hero() {
                   <button type="button" onClick={() => goTo('work')} className="btn btn-primary px-6 py-3 text-base">
                      {t('hero.cta_work')} <FiArrowDown />
                   </button>
-                  <a href={profile.resume} download="Sachin_Yadav_Resume.pdf" className="btn btn-ghost px-6 py-3 text-base">
+                  <a href={profile.resume} download={profile.resumeFileName} className="btn btn-ghost px-6 py-3 text-base">
                      <FiDownload /> {t('hero.cta_resume')}
                   </a>
                   <button

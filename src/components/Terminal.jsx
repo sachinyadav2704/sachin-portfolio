@@ -95,7 +95,7 @@ export default function Terminal() {
                   return [[line('opening /resume…', 'muted')]];
                }
                actions.downloadResume();
-               return [[line('downloading Sachin_Yadav_Resume.pdf… done ✓ ', 'accent'), line('(tip: resume --web)', 'muted')]];
+               return [[line(`downloading ${profile.resumeFileName}… done ✓ `, 'accent'), line('(tip: resume --web)', 'muted')]];
             },
          },
          cv: { run: args => map.resume.run(args), hidden: true },

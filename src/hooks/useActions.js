@@ -52,7 +52,7 @@ export default function useActions() {
       track('resume_download', { source: 'action' });
       const a = document.createElement('a');
       a.href = profile.resume;
-      a.download = 'Sachin_Yadav_Resume.pdf';
+      a.download = profile.resumeFileName;
       document.body.appendChild(a);
       a.click();
       a.remove();

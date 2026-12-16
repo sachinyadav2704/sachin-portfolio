@@ -50,7 +50,7 @@ export default function Recruiter() {
                      <Link to="/resume" className="btn btn-ghost">
                         <FiEye /> {t('recruiter.view_online')}
                      </Link>
-                     <a href={profile.resume} download="Sachin_Yadav_Resume.pdf" onClick={() => track('resume_download', { source: 'tldr' })} className="btn btn-ghost">
+                     <a href={profile.resume} download={profile.resumeFileName} onClick={() => track('resume_download', { source: 'tldr' })} className="btn btn-ghost">
                         <FiDownload /> {t('recruiter.download')}
                      </a>
                      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">

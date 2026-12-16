@@ -116,7 +116,7 @@ export default function Header() {
                      </motion.span>
                   </AnimatePresence>
                </button>
-               <a href={profile.resume} download="Sachin_Yadav_Resume.pdf" onClick={() => track('resume_download', { source: 'header' })} className="btn btn-primary ml-1 hidden h-9 px-4 sm:inline-flex">
+               <a href={profile.resume} download={profile.resumeFileName} onClick={() => track('resume_download', { source: 'header' })} className="btn btn-primary ml-1 hidden h-9 px-4 sm:inline-flex">
                   <FiDownload className="size-4" />
                   {t('header.resume')}
                </a>
@@ -164,7 +164,7 @@ export default function Header() {
                      ))}
                   </ul>
                   <div className="mt-8 flex flex-wrap gap-3">
-                     <a href={profile.resume} download="Sachin_Yadav_Resume.pdf" className="btn btn-primary">
+                     <a href={profile.resume} download={profile.resumeFileName} className="btn btn-primary">
                         <FiDownload /> {t('header.resume')}
                      </a>
                      <button
