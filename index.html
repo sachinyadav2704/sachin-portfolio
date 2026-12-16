@@ -1,14 +1,83 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <title>Sachin Yadav || Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="en" class="dark">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      <meta name="theme-color" content="#0a0b0d" />
+
+      <title>Sachin Yadav · Senior Full-Stack Engineer (React, Node.js, MongoDB, SQL)</title>
+      <meta
+         name="description"
+         content="Sachin Yadav is a Senior Full-Stack Engineer in Bengaluru with 6+ years building production web apps in React, TypeScript, Node.js, MongoDB and SQL for Jio Platforms and HP."
+      />
+      <link rel="canonical" href="https://sachin-yadav-portfolio-mern.netlify.app/" />
+
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Sachin Yadav" />
+      <meta property="og:url" content="https://sachin-yadav-portfolio-mern.netlify.app/" />
+      <meta property="og:title" content="Sachin Yadav · Senior Full-Stack Engineer" />
+      <meta
+         property="og:description"
+         content="6+ years shipping production web apps in React, Node.js, MongoDB and SQL for Jio Platforms and HP."
+      />
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:title" content="Sachin Yadav · Senior Full-Stack Engineer" />
+      <meta
+         name="twitter:description"
+         content="6+ years shipping production web apps in React, Node.js, MongoDB and SQL for Jio Platforms and HP."
+      />
+
+      <script type="application/ld+json">
+         {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Sachin Yadav",
+            "jobTitle": "Senior Full-Stack Engineer",
+            "url": "https://sachin-yadav-portfolio-mern.netlify.app/",
+            "email": "mailto:sachin2704.yadav@gmail.com",
+            "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+            "alumniOf": "SRM Institute of Science and Technology",
+            "worksFor": { "@type": "Organization", "name": "Mphasis" },
+            "knowsAbout": ["React.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "SQL", "OAuth2.0", "RBAC", "Retool"],
+            "sameAs": ["https://www.linkedin.com/in/sachin-yadav-b57426141/", "https://github.com/sachinyadav2704"]
+         }
+      </script>
+
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Mukta:wght@400;500;700&display=swap"
+         rel="stylesheet"
+      />
+
+      <!-- Apply the saved theme before first paint to avoid a flash -->
+      <script>
+         try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light') document.documentElement.classList.remove('dark');
+         } catch (e) {}
+      </script>
+   </head>
+   <body>
+      <noscript>
+         <p style="padding: 2rem; font-family: sans-serif">
+            Sachin Yadav, Senior Full-Stack Engineer. Email: sachin2704.yadav@gmail.com. LinkedIn:
+            linkedin.com/in/sachin-yadav-b57426141
+         </p>
+      </noscript>
+
+      <!-- Static copy of the contact form so Netlify Forms can detect it at deploy time -->
+      <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+         <input type="text" name="name" />
+         <input type="email" name="email" />
+         <input type="text" name="company" />
+         <input type="text" name="reason" />
+         <textarea name="message"></textarea>
+         <input name="bot-field" />
+      </form>
+
+      <div id="root"></div>
+      <script type="module" src="/src/main.jsx"></script>
+   </body>
 </html>

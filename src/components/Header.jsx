@@ -1,221 +1,186 @@
-/* eslint-disable no-unused-vars */
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useState, useRef, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { FiCommand, FiDownload, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
+import { useApp } from '../context/app-context';
+import useActions from '../hooks/useActions';
+import useScrollSpy from '../hooks/useScrollSpy';
+import { profile } from '../data/profile';
+import { NAV_IDS, isMac } from '../lib/constants';
+import { track } from '../lib/analytics';
 
-const Header = () => {
-   const { t, i18n } = useTranslation('common');
-   const [isMenuOpen, setIsMenuOpen] = useState(false);
-   const [isLangOpen, setIsLangOpen] = useState(false);
-   const langSwitcherRef = useRef(null);
+export default function Header() {
+   const { t, i18n } = useTranslation();
+   const { pathname } = useLocation();
+   const { theme, setPaletteOpen } = useApp();
+   const { goTo, toggleTheme, toggleLang } = useActions();
+   const [scrolled, setScrolled] = useState(false);
+   const [menuOpen, setMenuOpen] = useState(false);
+   const active = useScrollSpy(NAV_IDS, pathname === '/');
+   const { scrollYProgress } = useScroll();
+   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+   const modKey = useMemo(() => (isMac() ? '⌘' : 'Ctrl'), []);
 
-   const navLinks = [
-      { id: '/', text: t('home') },
-      { id: '/about', text: t('about') },
-      { id: '/projects', text: t('projects') },
-      { id: '/contact', text: t('contact') },
-   ];
-
-   // Close language dropdown when clicking outside
    useEffect(() => {
-      const handleClickOutside = event => {
-         if (langSwitcherRef.current && !langSwitcherRef.current.contains(event.target)) {
-            setIsLangOpen(false);
-         }
-      };
-
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => {
-         document.removeEventListener('mousedown', handleClickOutside);
-      };
+      const onScroll = () => setScrolled(window.scrollY > 12);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => window.removeEventListener('scroll', onScroll);
    }, []);
 
+   useEffect(() => {
+      document.body.style.overflow = menuOpen ? 'hidden' : '';
+      if (!menuOpen) return;
+      const onKey = e => e.key === 'Escape' && setMenuOpen(false);
+      window.addEventListener('keydown', onKey);
+      return () => window.removeEventListener('keydown', onKey);
+   }, [menuOpen]);
+
+   const navigateTo = id => {
+      setMenuOpen(false);
+      goTo(id);
+   };
+
+   const isHi = i18n.resolvedLanguage === 'hi';
+
    return (
-      <motion.nav initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-white shadow-lg fixed w-full z-50">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-               {/* <Link to="/" className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors">
-            SachinYadav
-          </Link> */}
-               {/* <Link
-            to="/"
-            className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors"
-          >
-            <span className="hidden md:inline">SachinYadav</span>
-            <span className="md:hidden">SY</span>
-          </Link> */}
-               <Link to="/" className="flex items-center text-gray-800 hover:text-blue-600 transition-colors">
-                  {/* Logo container */}
-                  <div className="flex items-center">
-                     {/* Logo icon - using a simple code bracket as example */}
-                     <div className="mr-2 flex items-center justify-center w-8 h-8 rounded-md bg-blue-600 text-white">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-                           <path d="M3 6a3 3 0 013-3h12a3 3 0 013 3v12a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm3-1a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V6a1 1 0 00-1-1H6z" />
-                           <path d="M9 8a1 1 0 011-1h4a1 1 0 110 2h-4a1 1 0 01-1-1zm1 3a1 1 0 100 2h4a1 1 0 100-2h-4z" />
-                        </svg>
-                     </div>
+      <header
+         className={`print:hidden fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
+            scrolled || menuOpen ? 'border-b border-line bg-bg/80 backdrop-blur-xl' : 'border-b border-transparent'
+         }`}
+      >
+         <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 md:px-8">
+            <Link to="/" className="group flex items-center gap-2.5" aria-label={profile.name}>
+               <span className="grid size-8 place-items-center rounded-lg bg-accent font-display text-sm font-extrabold text-on-accent transition-transform group-hover:-rotate-6">
+                  SY
+               </span>
+               <span className="hidden font-mono text-sm text-fg sm:block">
+                  sachin<span className="text-subtle">.</span>yadav
+               </span>
+            </Link>
 
-                     {/* Text logo - responsive behavior */}
-                     <div className="flex flex-col">
-                        <span className="text-xl font-bold tracking-tight hidden md:block">Sachin Yadav</span>
-                        <span className="text-xl font-bold tracking-tighter md:hidden">SY</span>
-                        <span className="text-xs text-gray-500 hidden md:block">MERN Stack Developer</span>
-                     </div>
-                  </div>
-               </Link>
-
-               {/* Desktop Menu */}
-               <div className="hidden md:flex items-center space-x-8">
-                  {navLinks.map(link => (
-                     <NavLink
-                        key={link.id}
-                        to={link.id}
-                        className={({ isActive }) => `text-gray-600 hover:text-blue-600 transition-colors ${isActive ? 'text-blue-600 font-medium' : ''}`}
-                     >
-                        {link.text}
-                     </NavLink>
-                  ))}
-
-                  {/* Language Switcher with Dropdown */}
-                  <div className="relative" ref={langSwitcherRef}>
-                     <button onClick={() => setIsLangOpen(!isLangOpen)} className="flex items-center text-gray-600 hover:text-blue-600">
-                        {i18n.language.toUpperCase()}
-                        <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                        </svg>
-                     </button>
-
-                     <AnimatePresence>
-                        {isLangOpen && (
-                           <motion.div
-                              initial={{ opacity: 0, y: -10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -10 }}
-                              transition={{ duration: 0.2 }}
-                              className="absolute right-0 mt-2 w-20 bg-white rounded-md shadow-lg py-1 z-50"
-                           >
-                              <button
-                                 onClick={() => {
-                                    i18n.changeLanguage('en');
-                                    setIsLangOpen(false);
-                                 }}
-                                 className={`block w-full text-left px-4 py-2 text-sm ${
-                                    i18n.language === 'en' ? 'bg-blue-100 text-blue-600' : 'text-gray-700 hover:bg-gray-100'
-                                 }`}
-                              >
-                                 English
-                              </button>
-                              <button
-                                 onClick={() => {
-                                    i18n.changeLanguage('hi');
-                                    setIsLangOpen(false);
-                                 }}
-                                 className={`block w-full text-left px-4 py-2 text-sm ${
-                                    i18n.language === 'hi' ? 'bg-blue-100 text-blue-600' : 'text-gray-700 hover:bg-gray-100'
-                                 }`}
-                              >
-                                 हिंदी
-                              </button>
-                              <button
-                                 onClick={() => {
-                                    i18n.changeLanguage('de');
-                                    setIsLangOpen(false);
-                                 }}
-                                 className={`block w-full text-left px-4 py-2 text-sm ${
-                                    i18n.language === 'de' ? 'bg-blue-100 text-blue-600' : 'text-gray-700 hover:bg-gray-100'
-                                 }`}
-                              >
-                                 Deutsch
-                              </button>
-                              <button
-                                 onClick={() => {
-                                    i18n.changeLanguage('fr');
-                                    setIsLangOpen(false);
-                                 }}
-                                 className={`block w-full text-left px-4 py-2 text-sm ${
-                                    i18n.language === 'fr' ? 'bg-blue-100 text-blue-600' : 'text-gray-700 hover:bg-gray-100'
-                                 }`}
-                              >
-                                 French
-                              </button>
-                           </motion.div>
+            <nav aria-label="Primary" className="ml-auto hidden lg:block">
+               <ul className="flex items-center gap-1 rounded-full border border-line bg-surface/60 p-1">
+                  {NAV_IDS.map(id => (
+                     <li key={id} className="relative">
+                        {active === id && (
+                           <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-surface-2" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />
                         )}
-                     </AnimatePresence>
-                  </div>
-               </div>
+                        <a
+                           href={`/#${id}`}
+                           onClick={e => {
+                              e.preventDefault();
+                              navigateTo(id);
+                           }}
+                           aria-current={active === id ? 'true' : undefined}
+                           className={`relative block rounded-full px-3 py-1.5 text-sm xl:px-4 transition-colors ${active === id ? 'text-fg' : 'text-muted hover:text-fg'}`}
+                        >
+                           {t(`nav.${id}`)}
+                        </a>
+                     </li>
+                  ))}
+               </ul>
+            </nav>
 
-               {/* Mobile Menu Button */}
+            <div className="ml-auto flex items-center gap-1.5 lg:ml-4">
                <button
-                  onClick={() => setIsMenuOpen(!isMenuOpen)}
-                  className="md:hidden p-2 rounded-md text-gray-600 hover:text-blue-600"
-                  aria-label="Toggle menu"
+                  type="button"
+                  onClick={() => setPaletteOpen(true)}
+                  className="hidden h-9 items-center gap-2 rounded-full border border-line bg-surface px-3 text-sm text-muted transition-colors hover:text-fg md:flex cursor-pointer"
+                  aria-label={t('header.quick_actions')}
                >
-                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
+                  <FiCommand className="size-3.5" />
+                  <span className="hidden xl:inline">{t('header.quick_actions')}</span>
+                  <span className="kbd">{modKey} K</span>
+               </button>
+               <button
+                  type="button"
+                  onClick={toggleLang}
+                  className="grid h-9 min-w-9 place-items-center rounded-full border border-line bg-surface px-2.5 font-mono text-xs text-muted transition-colors hover:text-fg cursor-pointer"
+                  aria-label={t('header.switch_lang')}
+                  title={t('header.switch_lang')}
+               >
+                  {isHi ? 'EN' : 'हि'}
+               </button>
+               <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="grid size-9 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:text-fg cursor-pointer"
+                  aria-label={t('header.toggle_theme')}
+                  title={t('header.toggle_theme')}
+               >
+                  <AnimatePresence mode="wait" initial={false}>
+                     <motion.span key={theme} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                        {theme === 'dark' ? <FiSun className="size-4" /> : <FiMoon className="size-4" />}
+                     </motion.span>
+                  </AnimatePresence>
+               </button>
+               <a href={profile.resume} download="Sachin_Yadav_Resume.pdf" onClick={() => track('resume_download', { source: 'header' })} className="btn btn-primary ml-1 hidden h-9 px-4 sm:inline-flex">
+                  <FiDownload className="size-4" />
+                  {t('header.resume')}
+               </a>
+               <button
+                  type="button"
+                  onClick={() => setMenuOpen(o => !o)}
+                  className="grid size-9 place-items-center rounded-full border border-line bg-surface text-fg lg:hidden cursor-pointer"
+                  aria-label={menuOpen ? t('header.close') : t('header.menu')}
+                  aria-expanded={menuOpen}
+                  aria-controls="mobile-menu"
+               >
+                  {menuOpen ? <FiX className="size-4" /> : <FiMenu className="size-4" />}
                </button>
             </div>
-
-            {/* Mobile Menu */}
-            <AnimatePresence>
-               {isMenuOpen && (
-                  <motion.div
-                     initial={{ opacity: 0, height: 0 }}
-                     animate={{ opacity: 1, height: 'auto' }}
-                     exit={{ opacity: 0, height: 0 }}
-                     transition={{ duration: 0.2 }}
-                     className="md:hidden overflow-hidden"
-                  >
-                     <div className="pt-2 pb-4 space-y-2">
-                        {navLinks.map(link => (
-                           <NavLink
-                              key={link.id}
-                              to={link.id}
-                              className={({ isActive }) =>
-                                 `block px-3 py-2 ${isActive ? 'bg-blue-50 text-blue-600' : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50'}`
-                              }
-                              onClick={() => setIsMenuOpen(false)}
-                           >
-                              {link.text}
-                           </NavLink>
-                        ))}
-
-                        <div className="px-3 py-2 overflow-auto md:overflow-visible">
-                           <div className="flex space-x-4">
-                              <button
-                                 onClick={() => i18n.changeLanguage('en')}
-                                 className={`px-3 py-1 rounded ${i18n.language === 'en' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
-                              >
-                                 English
-                              </button>
-                              <button
-                                 onClick={() => i18n.changeLanguage('hi')}
-                                 className={`px-3 py-1 rounded ${i18n.language === 'hi' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
-                              >
-                                 हिंदी
-                              </button>
-                              <button
-                                 onClick={() => i18n.changeLanguage('fr')}
-                                 className={`px-3 py-1 rounded ${i18n.language === 'fr' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
-                              >
-                                 French
-                              </button>
-                              <button
-                                 onClick={() => i18n.changeLanguage('de')}
-                                 className={`px-3 py-1 rounded ${i18n.language === 'de' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
-                              >
-                                 Deutsch
-                              </button>
-                           </div>
-                        </div>
-                     </div>
-                  </motion.div>
-               )}
-            </AnimatePresence>
          </div>
-      </motion.nav>
-   );
-};
 
-export default Header;
+         <motion.div aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent" style={{ scaleX: progress }} />
+
+         <AnimatePresence>
+            {menuOpen && (
+               <motion.nav
+                  id="mobile-menu"
+                  aria-label="Mobile"
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg px-5 pb-10 pt-6 lg:hidden"
+               >
+                  <ul className="space-y-1">
+                     {NAV_IDS.map((id, i) => (
+                        <motion.li key={id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}>
+                           <a
+                              href={`/#${id}`}
+                              onClick={e => {
+                                 e.preventDefault();
+                                 navigateTo(id);
+                              }}
+                              className="flex items-baseline gap-4 border-b border-line py-4 font-display text-3xl font-semibold"
+                           >
+                              <span className="font-mono text-xs text-accent-ink">0{i + 1}</span>
+                              {t(`nav.${id}`)}
+                           </a>
+                        </motion.li>
+                     ))}
+                  </ul>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                     <a href={profile.resume} download="Sachin_Yadav_Resume.pdf" className="btn btn-primary">
+                        <FiDownload /> {t('header.resume')}
+                     </a>
+                     <button
+                        type="button"
+                        className="btn btn-ghost"
+                        onClick={() => {
+                           setMenuOpen(false);
+                           setPaletteOpen(true);
+                        }}
+                     >
+                        <FiCommand /> {t('header.quick_actions')}
+                     </button>
+                  </div>
+               </motion.nav>
+            )}
+         </AnimatePresence>
+      </header>
+   );
+}
